@@ -1,0 +1,70 @@
+<div id="all-content">
+    <div id="top-bar">
+        <h2>Home Tuition <span>Finder</span></h2>
+        <div id="top-button">
+            <!-- <button>Home</button> -->
+            <button routerLink="/about">About</button>
+            <button routerLink="/contact">Contact</button>
+            <button routerLink="/login">login</button>
+        </div>
+    </div>
+
+    <div id="hero-section">
+
+        <div id="hero-content">
+            <h1>Find the Right Tutor <br> <span>Near You</span></h1>
+            <p>connect with experienced home tutors and <br> start learning better,from the comfort of your home.</p>
+            <button routerLink="/login" [queryParams]="{destination: '/find-tutor'}">Find a Tutor</button>
+            <button routerLink="/login" [queryParams]="{destination: '/become-tutor'}">Become a Tutor</button>
+        </div>
+
+        <div id="hero-image">
+            <img src="https://homeshiksha.com/wp-content/uploads/2024/10/image-248-1024x511.png" alt="Home tuition Finder preview">
+        </div>
+    </div>
+
+    <div id="how-it-works">
+            <h2>How it Works</h2>
+            <!-- <p>Find your perfect home tutor in just three simple steps</p> -->
+            <div id="how-it-works-cards">
+                <div id="signup-card">
+                    <h3>Sign Up</h3>
+                    <p>create your account as a Student or Teacher</p>
+                </div>
+                <div id="find-card">
+                    <h3>Find your Tutor</h3>
+                    <p>find nearby tutors based on your requirements</p>
+                </div>
+                <div id="connect-card">
+                    <h3>Connect</h3>
+                    <p>Get in touch and start your learning journey</p>
+                </div>
+        </div>
+    </div>
+
+    
+    
+    <div id="footer">
+        <div id="footer-content">
+            <div id="section1">
+                <h3>Home Tuition Finder</h3>
+                <p>connecting students with the right home tutors.</p>
+            </div>
+
+            <div id="footer-links">
+                <h3>Quick links</h3>
+                <a href="#">Home</a>
+                <a routerLink="/about">About</a>
+                <a routerLink="/contact">Contact</a>
+            </div>
+
+            <div id="section3">
+                <h3>Follow us</h3>
+                <a href="#">Instagram</a>
+                <a href="#">facebook</a>
+                <a href="#">Telegram</a>
+            </div>
+           
+        </div>
+    </div>
+</div>

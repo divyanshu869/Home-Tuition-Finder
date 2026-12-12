@@ -1,0 +1,98 @@
+
+<div id="top-bar">
+    <h2>Home Tuition <span>Finder</span></h2>
+</div>
+
+<div class="login-content">
+
+    <div id="login-photp">
+        <img
+            src="https://thumbs.dreamstime.com/b/teacher-home-tutor-studying-her-girl-pupil-sitting-school-desk-modern-flat-vector-illustration-clipart-82176533.jpg"
+            alt="home tutor image">
+    </div>
+
+    <div class="login-page">
+
+        <div id="heading">
+            @if (!isSignUp) {
+                <h2>Welcome Back!</h2>
+                <p>Login to Continue to Home Tuition Finder</p>
+            } @else {
+                <h2>Create Account</h2>
+                <p>Sign up to get started with Home Tuition Finder</p>
+            }
+        </div>
+
+        <div id="input-section">
+
+            @if (isSignUp) {
+                <input
+                    type="text"
+                    placeholder="Enter your full name"
+                    [(ngModel)]="name">
+            }
+
+            <input
+                type="email"
+                placeholder="Enter your email address"
+                [(ngModel)]="email">
+
+            <div class="password-field">
+
+                <input
+                    [type]="showPassword ? 'text' : 'password'"
+                    placeholder="Enter your password"
+                    [(ngModel)]="password">
+
+                <button
+                    type="button"
+                    class="toggle-password"
+                    (click)="togglePasswordVisibility()">
+
+                    {{ showPassword ? 'Hide' : 'Show' }}
+
+                </button>
+
+            </div>
+
+            @if (isSignUp) {
+                <input
+                    type="tel"
+                    placeholder="Enter your mobile number"
+                    [(ngModel)]="mobile">
+
+                <input
+                    type="text"
+                    placeholder="Enter your location"
+                    [(ngModel)]="location">
+            }
+
+            <select [(ngModel)]="role">
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+            </select>
+
+        </div>
+
+        @if (!isSignUp) {
+            <button id="login-btn" type="button" (click)="login()">
+                Login
+            </button>
+
+            <p id="signup-text">
+                Don't have an account?
+                <button type="button" (click)="showSignUp()">Sign Up</button>
+            </p>
+        } @else {
+            <button id="login-btn" type="button" (click)="signUp()">
+                Create Account
+            </button>
+
+            <p id="signup-text">
+                Already have an account?
+                <button type="button" (click)="showLogin()">Login</button>
+            </p>
+        }
+
+    </div>
+</div>

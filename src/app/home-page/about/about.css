@@ -1,0 +1,108 @@
+#about-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    color: #1e293b;
+    box-sizing: border-box;
+}
+
+#purpose-section,
+#help-section,
+#features,
+#closing {
+    margin-bottom: 28px;
+    padding: 28px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+#about-section h2 {
+    margin: 0 0 18px;
+    color: #1d4ed8;
+    font-size: 24px;
+}
+
+#about-section h3 {
+    margin: 0 0 12px;
+    color: #334155;
+    font-size: 18px;
+}
+
+#about-section ul {
+    margin: 0;
+    padding-left: 22px;
+}
+
+#about-section li {
+    margin-bottom: 10px;
+    line-height: 1.6;
+    color: #475569;
+}
+
+#help-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+#help-section > h2 {
+    grid-column: 1 / -1;
+}
+
+#for-students,
+#for-teacher,
+#connection {
+    padding: 20px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+#closing {
+    text-align: center;
+    background-color: #eff6ff;
+}
+
+#closing p {
+    margin: 0 0 20px;
+    color: #475569;
+    line-height: 1.6;
+}
+
+#closing button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#closing button:hover {
+    background-color: #1d4ed8;
+}
+
+@media (max-width: 768px) {
+    #about-section {
+        padding: 24px 16px;
+    }
+
+    #purpose-section,
+    #help-section,
+    #features,
+    #closing {
+        padding: 20px;
+    }
+
+    #help-section {
+        grid-template-columns: 1fr;
+    }
+
+    #about-section h2 {
+        font-size: 21px;
+    }
+}

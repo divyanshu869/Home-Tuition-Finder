@@ -1,0 +1,214 @@
+
+<div id="main-section">
+
+    <!-- Top Bar -->
+    <div id="top-bar">
+        <h2>Home Tuition <span>Finder</span></h2>
+
+        <div class="profile-container">
+
+            <button class="profile-circle" (click)="toggleMenu()">
+                {{userInitial}}
+            </button>
+
+            @if (isMenuOpen) {
+                <div class="profile-menu">
+                    <button routerLink="/my-request">My Request</button>
+                    <button routerLink="/settings">Settings</button>
+                    <button routerLink="/contact">Help and Support</button>
+                    <button (click)="signOut()">Sign Out</button>
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <!-- Loading -->
+    @if (isLoadingProfile) {
+
+        <div class="loading-section">
+            <h2>Loading...</h2>
+            <p>Please wait while we check your profile.</p>
+        </div>
+
+    }
+
+    <!-- Registration Form -->
+    @else if (!isProfileCreated) {
+
+        <div id="paragraph">
+            <p>
+                Become a Home Tutor <br>
+                <span>Share your knowledge. Teach students near you</span>
+            </p>
+        </div>
+
+        <h3 id="profile">Your Profile</h3>
+
+        <div id="profile-section">
+
+            <div class="wrapper">
+                <p>Full Name</p>
+                <input
+                    type="text"
+                    placeholder="enter your full name"
+                    [(ngModel)]="fullName">
+            </div>
+
+            <div class="wrapper">
+                <p>Phone Number</p>
+                <input
+                    type="tel"
+                    placeholder="enter your mobile number"
+                    [(ngModel)]="phone">
+            </div>
+
+            <div class="wrapper">
+                <p>Subject</p>
+                <select [(ngModel)]="subject">
+                    <option value="">select</option>
+                    <option>Hindi</option>
+                    <option>English</option>
+                    <option>Mathematics</option>
+                    <option>Science</option>
+                    <option>Social Studies</option>
+                    <option>Computer Science</option>
+                </select>
+            </div>
+
+            <div class="wrapper">
+                <p>Classes you Teach</p>
+                <select [(ngModel)]="classes">
+                    <option value="">select</option>
+                    <option>1-5</option>
+                    <option>6-8</option>
+                    <option>9-10</option>
+                    <option>11-12</option>
+                </select>
+            </div>
+
+            <div class="wrapper">
+                <p>Teaching Medium</p>
+                <select [(ngModel)]="medium">
+                    <option value="">select</option>
+                    <option>Hindi</option>
+                    <option>English</option>
+                </select>
+            </div>
+
+            <div class="wrapper">
+                <p>Teaching Experience</p>
+                <select [(ngModel)]="experience">
+                    <option value="">select</option>
+                    <option>0-2</option>
+                    <option>3-4</option>
+                    <option>5-6</option>
+                    <option>7-8</option>
+                    <option>9-10</option>
+                    <option>10+</option>
+                </select>
+            </div>
+
+            <div class="wrapper2">
+                <p>Your Location</p>
+                <textarea
+                    placeholder="enter your address"
+                    [(ngModel)]="location">
+                </textarea>
+            </div>
+
+            <div class="wrapper2">
+                <p>About You</p>
+                <textarea
+                    placeholder="tell students about your teaching experience..."
+                    [(ngModel)]="about">
+                </textarea>
+            </div>
+
+        </div>
+
+        <button id="create-btn" (click)="createProfile()">
+            Create Tutor Profile
+        </button>
+
+    }
+
+    <!-- Teacher Dashboard -->
+    @else {
+
+        <div id="teacher-dashboard">
+
+            <div id="dashboard-heading">
+                <h2>Welcome, Teacher!</h2>
+                <p>Manage your student requests here.</p>
+            </div>
+
+            <div id="requests-section">
+
+                <h2>Student Requests</h2>
+
+                @for (request of requests; track request.requestId) {
+
+                    <div class="student-request-card">
+
+                        <h3>{{request.studentName}}</h3>
+
+                        <p>
+                            <strong>Student Email:</strong>
+                            {{request.studentEmail}}
+                        </p>
+
+                        <p>
+                            <strong>Request ID:</strong>
+                            {{request.requestId}}
+                        </p>
+
+                        <p>
+                            <strong>Request Status:</strong>
+                            {{request.status}}
+                        </p>
+
+                        @if (request.status === 'PENDING') {
+
+                            <div class="request-actions">
+
+                                <button
+                                    class="accept-btn"
+                                    (click)="updateRequestStatus(request, 'ACCEPTED')"
+                                    [disabled]="updatingRequestId === request.requestId">
+
+                                    Accept
+
+                                </button>
+
+                                <button
+                                    class="reject-btn"
+                                    (click)="updateRequestStatus(request, 'REJECTED')"
+                                    [disabled]="updatingRequestId === request.requestId">
+
+                                    Reject
+
+                                </button>
+
+                            </div>
+
+                        }
+
+                    </div>
+
+                } @empty {
+
+                    <div class="no-requests">
+                        <h3>No Student Requests Yet!</h3>
+                        <p>When students send you requests, they will appear here.</p>
+                    </div>
+
+                }
+
+            </div>
+
+        </div>
+
+    }
+
+</div>

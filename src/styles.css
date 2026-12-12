@@ -1,1 +1,14 @@
 /* You can add global styles to this file, and also import other style files */
+body.dark-theme {
+    background-color: #111827;
+    color: white;
+}
+
+body.dark-theme #top-bar,
+body.dark-theme #heading,
+body.dark-theme .menu-settings,
+body.dark-theme .account-settings,
+body.dark-theme .hero-section {
+    background-color: #1f2937;
+    color: white;
+}

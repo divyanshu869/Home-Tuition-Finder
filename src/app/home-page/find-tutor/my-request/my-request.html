@@ -1,0 +1,69 @@
+<div id="top-bar">
+    <h2>Home Tuition <span>Finder</span></h2>
+</div>
+
+<div class="request-section">
+    <h2>My Request</h2>
+    <p>Track the tutors you have connected</p>
+</div>
+
+<div class="filter-btn">
+    <button
+        (click)="selectedFilter = 'All Requests'"
+        [class.active]="selectedFilter === 'All Requests'">
+        All Requests
+    </button>
+
+    <button
+        (click)="selectedFilter = 'Pending'"
+        [class.active]="selectedFilter === 'Pending'">
+        Pending
+    </button>
+
+    <button
+        (click)="selectedFilter = 'Accepted'"
+        [class.active]="selectedFilter === 'Accepted'">
+        Accepted
+    </button>
+
+    <button
+        (click)="selectedFilter = 'Rejected'"
+        [class.active]="selectedFilter === 'Rejected'">
+        Rejected
+    </button>
+</div>
+
+<div class="request-container">
+
+    @for (request of filteredRequests; track request.requestId) {
+
+        <div class="tutor-details">
+
+            <h3>{{request.tutorName}}</h3>
+
+            <p><strong>Subject:</strong> {{request.subject}}</p>
+
+            <p><strong>Classes:</strong> {{request.classes}}</p>
+
+            <p><strong>Medium:</strong> {{request.medium}}</p>
+
+            <p><strong>Experience:</strong> {{request.experience}} Years</p>
+
+            <p><strong>Location:</strong> {{request.location}}</p>
+
+            <p>
+                <strong>Request Status:</strong>
+                {{request.status}}
+            </p>
+
+        </div>
+
+    } @empty {
+
+        <p class="no-requests">
+            No requests found.
+        </p>
+
+    }
+
+</div>

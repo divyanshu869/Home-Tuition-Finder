@@ -1,0 +1,118 @@
+<div >
+<div id="top-bar" >
+    <h2>Home Tuition <span>Finder</span></h2>
+</div>
+
+<div id="heading" >
+    <h2>Settings</h2>
+    <p>Manage your account and prefrences</p>
+</div>
+
+<div class="hero-section" >
+    <div class="menu-settings">
+        <h3>Settings Menu</h3>
+        <div id="menu">
+            <p (click)="activeSetting = 'profile' ">Personal Profile</p>
+            <p (click)="activeSetting = 'security' ">Account and Security</p>
+            <p (click)="activeSetting = 'notification' ">Notifications</p>
+            <p (click)="activeSetting = 'preferences' ">preferences</p>
+        </div>
+    </div>
+
+    <div class="account-settings">
+        <h3>Account Settings</h3>
+        <div id="account" *ngIf= "activeSetting === 'profile' ">
+            <p >Profile Information</p>
+
+            <p *ngIf="!isEditing">Name: {{user.name}}</p>
+            <p *ngIf="!isEditing">Email: {{user.email}}</p>
+            <p *ngIf="!isEditing">Phone no: {{user.mobile}}</p>
+            <p *ngIf="!isEditing">Location: {{user.location}}</p>
+
+            <button id="edit-btn" (click)="isEditing = true" *ngIf="!isEditing">Edit Profile</button>
+
+
+            <p *ngIf="isEditing">
+                <label for="name">Name:</label>
+                <input type="text"  id="name" [(ngModel)]="user.name">
+            </p>
+            <p *ngIf="isEditing">
+                <label for="email">Email:</label>
+                <input type="email" id="email" [(ngModel)]="user.email">
+            </p>
+            <p *ngIf="isEditing">
+                <label for="phone">Phone no:</label>
+                <input type="tel" id="phone" [(ngModel)]="user.mobile">
+            </p>
+            <p *ngIf="isEditing">
+                <label for="location">Location:</label>
+                <input type="text" id="location" [(ngModel)]="user.location">
+            </p>
+        </div>
+        <button id="save-btn" *ngIf="isEditing" (click)="saveChanges()">Save Changes</button>
+
+        <div id="security" *ngIf="activeSetting === 'security' ">
+            <h3>Account and Security</h3>
+            <p>Change Password</p>
+
+            <input type="password"
+            placeholder="enter your current password"
+            [(ngModel)]="currentPassword">
+
+            <input type="password"
+            placeholder="enter your new password"
+            [(ngModel)]="newPassword">
+
+            <input type="password"
+            placeholder="confirm new password"
+            [(ngModel)]="confirmPassword">
+
+            <button id="update-password" (click)="updatePassword()">Update password</button>
+
+
+            <hr>
+
+            <div id="delete-account">
+                <h3>Delete Account</h3>
+
+                <p>
+                    Permanently delete your account.
+                    This action cannot be undone.
+                </p>
+
+                <button
+                    id="delete-btn"
+                    (click)="showDeleteConfirmation = true">
+                    Delete My Account
+                </button>
+            </div>
+
+            @if (showDeleteConfirmation) {
+                <div class="delete-confirmation">
+                    <h3>Are you sure?</h3>
+                    <p>Your account will be permanently deleted.</p>
+
+                    <input
+                        type="password"
+                        placeholder="Enter your password"
+                        [(ngModel)]="deletePassword">
+
+                    <button (click)="deleteAccount()">Confirm Delete</button>
+
+                    <button (click)="showDeleteConfirmation = false">Cancel</button>
+                </div>
+            }
+
+        </div>
+
+        <div id="prefrence" *ngIf="activeSetting === 'preferences' ">
+            <h3>Prefernces</h3>
+            <p>Theme Settings</p>
+
+            <button (click)="toggleTheme()">
+                Change Theme
+            </button>
+        </div>
+    </div>
+</div>
+</div>

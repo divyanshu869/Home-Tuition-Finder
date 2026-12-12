@@ -42,3 +42,10 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+
+# Spring Boot Backend
+/backend/target/
+
+# Database credentials and local configuration
+/backend/src/main/resources/application.properties

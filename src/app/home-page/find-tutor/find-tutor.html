@@ -1,0 +1,101 @@
+<div id="main-section">
+    <div id="top-bar">
+        <h2>Home Tuition <span>Finder</span></h2>
+
+        <div class="profile-container">
+            <button class="profile-circle" (click)="toggleMenu()">{{userInitial}}</button>
+
+            @if (isMenuOpen){
+                <div class="profile-menu">
+                   <button routerLink="/my-request">My Request</button>
+                   <button routerLink="/settings">Settings</button>
+                   <button routerLink="/contact">Help and Support</button>
+                   <button (click)="signOut()">Sign Out</button>
+
+                </div>
+            }
+            
+        </div>
+        
+    </div>
+
+    <div id="hero-section">
+
+        <div id="hero-content">
+            <h1>Find the Right Tutor <br> <span>Near You</span></h1>
+            <p>Search for experienced home tutor in your area <br> and start learning better.</p>
+            
+        </div>
+
+        <div id="hero-image">
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/041/161/030/small/illustration-of-a-teacher-and-students-vector.jpg" alt="Home tuition Finder preview">
+        </div>
+    </div>
+
+    <div id="search-bar">
+        <input type="text" placeholder="enter your location" [(ngModel)]="searchLocation">
+        
+        <select [(ngModel)]="selectedClass">
+            <option value="">Select class</option>
+            <option >1-5</option>
+            <option >6-8</option>
+            <option >9-10</option>
+            <option >11-12</option>
+        </select>
+
+        <select [(ngModel)]="selectedMedium">
+            <option value="">Select medium</option>
+            <option >Hindi</option>
+            <option >English</option>
+        </select>
+        
+        <button id="search-btn" (click)="searchTutor()">Search Tutors</button>
+    </div>
+
+    <div id="filter-section">
+        <button 
+        (click)="selectFilter('All')"
+        [class.selected] = "selectedFilter === 'All' ">All</button>
+        <button
+        (click)="selectFilter('Hindi')"
+        [class.selected] = "selectedFilter === 'Hindi' ">Hindi</button>
+        <button 
+        (click)="selectFilter('English')"
+        [class.selected] = "selectedFilter === 'English' ">English</button>
+        <button
+        (click)="selectFilter('Mathematics')"
+        [class.selected] = "selectedFilter === 'Mathematics' ">Mathematics</button>
+        <button
+        (click)="selectFilter('Science')"
+        [class.selected] = "selectedFilter === 'Science' ">Science</button>
+        <button
+        (click)="selectFilter('Social-Studies')"
+        [class.selected] = "selectedFilter === 'Social-Studies' ">Social Studies</button>
+        <button
+        (click)="selectFilter('Computer-Science')"
+        [class.selected] = "selectedFilter === 'Computer-Science' ">Computer Science</button>
+    </div>
+
+    <div id="teachers-list">
+        <h2>Available Teachers</h2>
+
+        <div class="teacher-cards">
+            @for (teacher of searchREsults; track teacher.id) {
+                <div class="teacher-card">
+                    <h3>{{teacher.name}}</h3>
+                    <p><strong>Subject:</strong> {{teacher.subject}}</p>
+                    <p><strong>Classes:</strong>{{teacher.classes}}</p>
+                    <p><strong>Medium:</strong>{{teacher.medium}}</p>
+                    <p><strong>Experiance:</strong>{{teacher.experience}}</p>
+                    <p><strong>Location:</strong>{{teacher.location}}</p>
+
+                    <button class="send-btn" (click)="sendRequest(teacher)">Send Request</button>
+                </div>
+            }
+            @empty {
+                <p class="no-teachers">No teachers found. Try changing your search</p>
+            }
+        </div>
+    </div>
+</div>
+
