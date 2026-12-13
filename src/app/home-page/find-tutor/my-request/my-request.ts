@@ -31,7 +31,7 @@ export class MyRequest implements OnInit {
     const student = JSON.parse(savedUser);
 
     this.http.get<any[]>(
-      `http://localhost:8080/api/student-requests/student/${student.id}`
+      `https://home-tuition-finder-production.up.railway.app/api/student-requests/student/${student.id}`
     ).subscribe({
       next: (data) => {
         this.requests = data;

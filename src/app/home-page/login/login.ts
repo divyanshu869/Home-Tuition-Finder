@@ -12,7 +12,7 @@ import { HttpClient } from '@angular/common/http';
 })
 export class Login {
 
-  private apiUrl = 'http://localhost:8080/api/users';
+  private apiUrl = 'https://home-tuition-finder-production.up.railway.app/api/users';
 
   constructor(
     private router: Router,

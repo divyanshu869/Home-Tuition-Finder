@@ -16,7 +16,7 @@ import java.util.HashMap;
 
 @RestController
 @RequestMapping("/api/tutor-profiles")
-@CrossOrigin(origins = "http://localhost:4200")
+@CrossOrigin(origins = "*")
 public class TutorProfileController {
 
     private final TutorProfileRepository tutorProfileRepository;

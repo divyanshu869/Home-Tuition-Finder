@@ -88,7 +88,7 @@ export class Settings {
     this.isDeleting = true;
 
     this.http.delete<any>(
-      `http://localhost:8080/api/users/${this.user.id}`,
+      `https://home-tuition-finder-production.up.railway.app/api/users/${this.user.id}`,
       {
         body: {
           password: this.deletePassword

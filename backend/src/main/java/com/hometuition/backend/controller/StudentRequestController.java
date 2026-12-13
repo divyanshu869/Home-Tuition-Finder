@@ -20,8 +20,7 @@ import java.util.HashMap;
 @RestController
 @RequestMapping("/api/student-requests")
 @CrossOrigin(origins = {
-    "http://localhost:4200",
-    "http://localhost:61691"
+    "*"
 })
 public class StudentRequestController {
 

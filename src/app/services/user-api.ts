@@ -15,7 +15,7 @@ export interface User {
 })
 
 export class UserApi {
-   private apiUrl = 'http://localhost:8080/api/users';
+   private apiUrl = 'https://home-tuition-finder-production.up.railway.app/api/users';
 
    constructor (private http: HttpClient){}
 

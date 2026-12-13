@@ -40,7 +40,7 @@ export class FindTutor {
   }
 
   loadTeachers(): void {
-    this.http.get<any[]>('http://localhost:8080/api/tutor-profiles')
+    this.http.get<any[]>('https://home-tuition-finder-production.up.railway.app/api/tutor-profiles')
       .subscribe({
         next: (data) => {
           this.teachers = data;
@@ -111,7 +111,7 @@ export class FindTutor {
   };
 
   this.http.post<any>(
-    'http://localhost:8080/api/student-requests',
+    'https://home-tuition-finder-production.up.railway.app/api/student-requests',
     requestData
   ).subscribe({
     next: (response) => {

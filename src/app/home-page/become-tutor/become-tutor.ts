@@ -72,7 +72,7 @@ export class BecomeTutor implements OnInit {
   checkTutorProfile(): void {
 
     this.http.get<any[]>(
-      'http://localhost:8080/api/tutor-profiles'
+      'https://home-tuition-finder-production.up.railway.app/api/tutor-profiles'
     ).subscribe({
 
       next: (profiles) => {
@@ -112,7 +112,7 @@ export class BecomeTutor implements OnInit {
   loadTeacherRequests(): void {
 
     this.http.get<any[]>(
-      `http://localhost:8080/api/student-requests/teacher/${this.userId}`
+      `https://home-tuition-finder-production.up.railway.app/api/student-requests/teacher/${this.userId}`
     ).subscribe({
 
       next: (data) => {
@@ -158,7 +158,7 @@ export class BecomeTutor implements OnInit {
     this.updatingRequestId = request.requestId;
 
     this.http.put<any>(
-      `http://localhost:8080/api/student-requests/${request.requestId}/status?teacherId=${this.userId}`,
+      `https://home-tuition-finder-production.up.railway.app/api/student-requests/${request.requestId}/status?teacherId=${this.userId}`,
       { status: status }
     ).subscribe({
 
@@ -276,7 +276,7 @@ export class BecomeTutor implements OnInit {
     };
 
     this.http.post(
-      `http://localhost:8080/api/tutor-profiles/${user.id}`,
+      `https://home-tuition-finder-production.up.railway.app/api/tutor-profiles/${user.id}`,
       profile
     ).subscribe({
 
